@@ -1,11 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ReportCard from '../../components/ReportCard.astro';
-import { getRelatoriosOrdenados } from '../../lib/relatorios';
+import { getRelatoriosOrdenados, rotuloEdicao } from '../../lib/relatorios';
 
 const relatorios = await getRelatoriosOrdenados();
 
-const semanas = relatorios.map((r) => ({ valor: String(r.data.edicao), rotulo: `Semana ${r.data.edicao}` }));
+const semanas = relatorios.map((r) => ({ valor: String(r.data.edicao), rotulo: rotuloEdicao(r.data) }));
 
 const plataformasSet = new Set<string>();
 const temasSet = new Set<string>();

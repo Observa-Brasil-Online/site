@@ -48,6 +48,12 @@ const relatorios = defineCollection({
             .optional(),
         })
         .optional(),
+      /**
+       * true na edição que consolida o período inteiro (a 13, de 03/08 a 25/10)
+       * em vez de cobrir uma semana. Troca o rótulo "Semana N" por "Edição
+       * consolidada" em todas as telas — ver rotuloEdicao() em lib/relatorios.
+       */
+      consolidada: z.boolean().optional(),
       /** Caminho em public/, ex.: /relatorios/edicao-01.pdf */
       pdf: z.string(),
       /**
