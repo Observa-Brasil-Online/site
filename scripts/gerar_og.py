@@ -154,12 +154,14 @@ def gerar_edicao(caminho_md):
     edicao = campos.get("edicao", "")
     direita = campos.get("interacoesDireita", "")
     direita_ptbr = direita.replace(".", ",")  # 66.3 -> 66,3 (padrão brasileiro)
+    # mesmo critério de rotuloEdicao() em src/lib/relatorios.ts
+    rotulo = "Edição consolidada" if campos.get("consolidada") == "true" else f"Semana {edicao}"
     gerar_imagem(
         SAIDA / f"{slug}.png",
-        kicker=f"Semana {edicao}",
+        kicker=rotulo,
         titulo=campos.get("titulo", ""),
         stat_valor=f"{direita_ptbr}%" if direita else None,
-        stat_label=f"Interações da direita, semana {edicao}" if direita else None,
+        stat_label=f"Interações da direita, {rotulo.lower()}" if direita else None,
     )
 
 

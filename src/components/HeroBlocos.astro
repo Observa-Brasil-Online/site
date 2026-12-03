@@ -18,10 +18,11 @@ interface Props {
   esquerda: number;
   direita: number;
   plataformas?: readonly Plataforma[];
-  edicao: number;
+  /** "Semana 12" ou "Edição consolidada" — ver rotuloEdicao() */
+  rotulo: string;
 }
 
-const { esquerda, direita, plataformas, edicao } = Astro.props;
+const { esquerda, direita, plataformas, rotulo } = Astro.props;
 
 const fmt = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
 const fmtInt = (n: number) => n.toLocaleString('pt-BR');
@@ -35,7 +36,7 @@ const temPlataformas = Array.isArray(plataformas) && plataformas.length > 0;
 <figure
   class="blocos"
   role="img"
-  aria-label={`Semana ${edicao}: interações da esquerda ${fmt(esquerda)}%, da direita ${fmt(direita)}%.${
+  aria-label={`${rotulo}: interações da esquerda ${fmt(esquerda)}%, da direita ${fmt(direita)}%.${
     temPlataformas
       ? ' Publicações por plataforma: ' +
         plataformas!.map((p) => `${p.nome} ${fmtInt(p.publicacoes)}`).join(', ') +
@@ -72,7 +73,7 @@ const temPlataformas = Array.isArray(plataformas) && plataformas.length > 0;
     }
   </div>
 
-  <figcaption class="legenda mono">Interações da semana {edicao}</figcaption>
+  <figcaption class="legenda mono">Interações da {rotulo.toLowerCase()}</figcaption>
 </figure>
 
 <style>

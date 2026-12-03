@@ -21,6 +21,11 @@ export function formatarPeriodo(inicio: Date, fim: Date): string {
   return `${i} a ${f}`;
 }
 
+/** "Semana 12" nas edições semanais; "Edição consolidada" na que cobre o período inteiro. */
+export function rotuloEdicao(r: Pick<Relatorio['data'], 'edicao' | 'consolidada'>): string {
+  return r.consolidada ? 'Edição consolidada' : `Semana ${r.edicao}`;
+}
+
 /** Referência acadêmica no formato usado na ficha técnica dos relatórios. */
 export function comoCitar(relatorio: Relatorio['data']): string {
   const ano = relatorio.dataPublicacao.getUTCFullYear();

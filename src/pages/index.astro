@@ -8,7 +8,7 @@ import ReportCard from '../components/ReportCard.astro';
 import HeroBlocos from '../components/HeroBlocos.astro';
 import SignatureLockup from '../components/SignatureLockup.astro';
 import { SITE } from '../config';
-import { getRelatoriosOrdenados, formatarPeriodo } from '../lib/relatorios';
+import { getRelatoriosOrdenados, formatarPeriodo, rotuloEdicao } from '../lib/relatorios';
 
 const relatorios = await getRelatoriosOrdenados();
 const ultima = relatorios[0];
@@ -72,7 +72,7 @@ const camadas = [
         <div class="container hero-inner">
           <div class="hero-texto">
             <span class="mono kicker">
-              Semana {r.edicao} · {formatarPeriodo(r.periodoInicio, r.periodoFim)}
+              {rotuloEdicao(r)} · {formatarPeriodo(r.periodoInicio, r.periodoFim)}
             </span>
             <h1>{r.titulo}</h1>
             <p class="lede">{r.chamada}</p>
@@ -93,7 +93,7 @@ const camadas = [
                   esquerda={r.dados.interacoesEsquerda}
                   direita={r.dados.interacoesDireita}
                   plataformas={r.dados.plataformas}
-                  edicao={r.edicao}
+                  rotulo={rotuloEdicao(r)}
                 />
               </div>
             )
@@ -112,7 +112,7 @@ const camadas = [
         <div class="container destaque-inner">
           <div class="destaque-texto">
             <span class="mono eyebrow">
-              Semana {r.edicao} · {formatarPeriodo(r.periodoInicio, r.periodoFim)}
+              {rotuloEdicao(r)} · {formatarPeriodo(r.periodoInicio, r.periodoFim)}
             </span>
             <h2>Quem publica mais</h2>
             <p class="destaque-sub">
@@ -122,13 +122,13 @@ const camadas = [
           <div class="destaque-dados">
             <StatCallout
               value={`${r.dados.publicacoesEsquerda.toLocaleString('pt-BR')}%`}
-              label={`Publicações da esquerda, semana ${r.edicao}`}
+              label={`Publicações da esquerda, ${rotuloEdicao(r).toLowerCase()}`}
               legenda="ao-lado"
             />
             <ComparisonBar
               leftValue={r.dados.publicacoesEsquerda}
               rightValue={r.dados.publicacoesDireita}
-              caption={`Produção de conteúdo por campo político na semana ${r.edicao}`}
+              caption={`Produção de conteúdo por campo político na ${rotuloEdicao(r).toLowerCase()}`}
             />
           </div>
         </div>

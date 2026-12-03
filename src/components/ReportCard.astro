@@ -2,7 +2,7 @@
 import Badge from './Badge.astro';
 import Button from './Button.astro';
 import type { Relatorio } from '../lib/relatorios';
-import { formatarPeriodo } from '../lib/relatorios';
+import { formatarPeriodo, rotuloEdicao } from '../lib/relatorios';
 
 interface Props {
   relatorio: Relatorio;
@@ -21,7 +21,7 @@ const r = relatorio.data;
   data-edicao={r.edicao}
 >
   <div class="head">
-    <span class="mono eyebrow">Semana {r.edicao} · {formatarPeriodo(r.periodoInicio, r.periodoFim)}</span>
+    <span class="mono eyebrow">{rotuloEdicao(r)} · {formatarPeriodo(r.periodoInicio, r.periodoFim)}</span>
     <h3><a href={`/relatorios/${relatorio.id}`}>{r.titulo}</a></h3>
     <p class="chamada">{r.chamada}</p>
   </div>

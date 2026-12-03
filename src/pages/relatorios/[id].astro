@@ -6,7 +6,7 @@ import Badge from '../../components/Badge.astro';
 import Card from '../../components/Card.astro';
 import ReportCard from '../../components/ReportCard.astro';
 import AvisoTextoIA from '../../components/AvisoTextoIA.astro';
-import { getRelatoriosOrdenados, formatarPeriodo, comoCitar } from '../../lib/relatorios';
+import { getRelatoriosOrdenados, formatarPeriodo, comoCitar, rotuloEdicao } from '../../lib/relatorios';
 
 export async function getStaticPaths() {
   const relatorios = await getCollection('relatorios');
@@ -30,7 +30,7 @@ const textoCompartilhar = encodeURIComponent(`${r.titulo} — Brasil Online`);
     <div class="container">
       <a class="voltar mono" href="/relatorios">← Voltar para Relatórios</a>
       <span class="mono kicker">
-        Semana {r.edicao} · {formatarPeriodo(r.periodoInicio, r.periodoFim)}
+        {rotuloEdicao(r)} · {formatarPeriodo(r.periodoInicio, r.periodoFim)}
       </span>
       <h1>{r.titulo}</h1>
       <div class="rodape-hero">
